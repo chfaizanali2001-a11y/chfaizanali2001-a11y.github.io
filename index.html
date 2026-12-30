@@ -78,12 +78,18 @@ footer{background:var(--deep);color:#eef7f5}
 footer h2{max-width:18em}footer p{margin-top:14px;color:#c3dcda}
 .mail{display:inline-block;font:600 clamp(23px,4vw,42px)/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-top:26px;overflow-wrap:anywhere}
 
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:start}
+form label{display:block;margin-top:16px}form label:first-child{margin-top:0}
+form input,form textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;min-height:48px;font:16px/1.5 Barlow,Arial,sans-serif;color:#0c2b30;background:#fff;border:2px solid #fff;border-radius:6px}
+form textarea{min-height:150px;resize:vertical}form .trap{display:none}
+form button{margin-top:18px;background:var(--coral);border-color:var(--coral);color:#0a2226}form button:disabled{opacity:.6;cursor:default}
+footer #sent{font-weight:500;color:#fff;margin-top:14px}footer #sent:empty{display:none}footer .fine{font-size:14px}
 @media(max-width:960px){.three{grid-template-columns:1fr;gap:36px}.three article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}.three h3{margin-top:0}}
-@media(max-width:820px){.grid .in,.li .in,.past{grid-template-columns:minmax(0,1fr)}.scene{margin-top:0}}
+@media(max-width:820px){.grid .in,.li .in,.past,footer .in{grid-template-columns:minmax(0,1fr)}.scene{margin-top:0}}
 @media(max-width:600px){body{font-size:16px}.three article,.know dl{grid-template-columns:minmax(0,1fr);gap:18px}#day{height:260px}nav{gap:12px}nav a{font-size:15px}.long{display:none}.out{gap:12px}.out span{font-size:14px}}
 @media(min-width:601px){.short{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot,.wheel{animation:none}}
-@media print{.grid,.scene,nav,#dots,.li figcaption,.three svg{display:none}.band{padding-block:20px}}
+@media print{.grid,.scene,nav,#dots,.li figcaption,.three svg,form{display:none}.band{padding-block:20px}}
 </style>
 </head>
 <body>
@@ -234,10 +240,21 @@ footer h2{max-width:18em}footer p{margin-top:14px;color:#c3dcda}
 </main>
 
 <footer class="band" id="contact"><div class="in">
+<div>
 <h2><span lang="en">Have a role in energy, simulation or process engineering?</span><span lang="de">Sie haben eine Stelle in Energie, Simulation oder Verfahrenstechnik?</span></h2>
 <p><span lang="en">I live in Bochum and am happy to hear from you in English or German.</span><span lang="de">Ich wohne in Bochum und freue mich über Ihre Nachricht auf Deutsch oder Englisch.</span></p>
 <a class="mail" href="mailto:chfaizanali2001@gmail.com">chfaizanali2001@gmail.com</a>
 <div class="go"><button id="copy" type="button" aria-live="polite"><span lang="en">Copy email address</span><span lang="de">E-Mail-Adresse kopieren</span></button><a class="btn" href="https://www.linkedin.com/in/faizan-ali-f2001">LinkedIn</a></div>
+</div>
+<form id="msg">
+<label for="fn"><span lang="en">Your name</span><span lang="de">Ihr Name</span><input id="fn" name="name" autocomplete="name" maxlength="100" required></label>
+<label for="fe"><span lang="en">Your email</span><span lang="de">Ihre E-Mail-Adresse</span><input id="fe" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label for="fm"><span lang="en">Message</span><span lang="de">Nachricht</span><textarea id="fm" name="message" maxlength="5000" required></textarea></label>
+<input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="send" type="submit"><span lang="en">Send message</span><span lang="de">Nachricht senden</span></button>
+<p id="sent" role="status"></p>
+<p class="fine"><span lang="en">Your message is delivered to my inbox by Web3Forms, which also stores it. <a href="https://web3forms.com/privacy">Their privacy policy</a></span><span lang="de">Ihre Nachricht wird über den Dienst Web3Forms an mein Postfach zugestellt und dort auch gespeichert. <a href="https://web3forms.com/privacy">Datenschutzerklärung von Web3Forms</a></span></p>
+</form>
 </div></footer>
 
 <script>
@@ -315,7 +332,18 @@ if(!still){const ioArm=new IntersectionObserver(([e])=>{const was=seen;seen=e.is
 /* language */
 const speak=l=>{root.lang=l;day()};let l0;try{l0=localStorage.getItem('lang')}catch{}
 speak(l0==='de'||l0==='en'?l0:/^de/i.test(navigator.language)?'de':'en');
-$('lang').addEventListener('click',()=>{speak(root.lang==='de'?'en':'de');try{localStorage.setItem('lang',root.lang)}catch{}});
+$('lang').addEventListener('click',()=>{$('sent').textContent='';speak(root.lang==='de'?'en':'de');try{localStorage.setItem('lang',root.lang)}catch{}});
+/* contact form: messages go to the inbox the Web3Forms access key belongs to (the key is meant to be public) */
+const KEY='6454a24c-c152-48d9-9fcb-4f2fb64adfea';
+const say=(en,de)=>$('sent').textContent=root.lang==='de'?de:en;
+$('msg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+ $('send').disabled=true;say('Sending…','Wird gesendet…');
+ try{if(!KEY)throw 0;
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,access_key:KEY,subject:'Portfolio: message from '+d.name,from_name:'Portfolio website'})});
+  const j=await r.json();if(!r.ok||!j.success)throw 0;
+  f.reset();say('Thank you, your message has been sent.','Vielen Dank, Ihre Nachricht wurde gesendet.')
+ }catch{say('Your message could not be sent. Your text is still here. Please email chfaizanali2001@gmail.com instead.','Ihre Nachricht konnte nicht gesendet werden. Ihr Text ist noch da. Bitte schreiben Sie an chfaizanali2001@gmail.com.')}
+ $('send').disabled=false});
 const label=$('copy').innerHTML;
 $('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText('chfaizanali2001@gmail.com')}catch{ok=false}
  $('copy').textContent=root.lang==='de'?(ok?'Kopiert':'Bitte Adresse oben markieren'):(ok?'Copied':'Please select the address above');setTimeout(()=>$('copy').innerHTML=label,2000)});
