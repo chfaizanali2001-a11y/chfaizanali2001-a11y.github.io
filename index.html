@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faizan Ali portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Faizan Ali, a mechanical engineer studying sustainable energy systems in Bochum. Shows projects, experience, education, skills and contact in English and German. Illustrated energy landscape, a small interactive power system model with wind, solar and battery sliders, and a robot arm that follows the pointer. Also: CV site, resume page, online Lebenslauf.">
+<meta name="description" content="Faizan Ali, M.Sc. student in Sustainable Energy Systems at Ruhr University Bochum. Projects, experience and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a2226);--ink:light-dark(#0c2b30,#eaf4f2);--soft:light-dark(#44626a,#a5c2c1);--line:light-dark(#cfdcdb,#24484d);
+--sky1:light-dark(#ffd3a1,#0a2a33);--sky2:light-dark(#ffeed9,#2b5a62);--far:light-dark(#a9cfc9,#2c626a);--mid:light-dark(#5fa39f,#1d4d55);--near:light-dark(#23757a,#123c43);
+--sand:light-dark(#ffe6c9,#123238);--sun:light-dark(#ff6a45,#ffe9c7);--white:light-dark(#ffffff,#d7e8e6);--shade:light-dark(#d5e4e2,#94b4b5);
+--petrol:#0b444b;--deep:#07343a;--coral:#ff6a45;--act:light-dark(#b93414,#ff9273)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+:root[lang=en] body [lang=de],:root[lang=de] body [lang=en]{display:none}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"DIN Alternate",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6vw,72px);letter-spacing:-.015em}h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.01em}h3{font-size:25px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:.2em}ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(52px,7vw,96px) max(5vw,16px)}
+
+header{background:linear-gradient(var(--sky1),var(--sky2) 80%);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);padding:14px max(5vw,16px);overflow-x:auto}
+nav .in{display:flex;align-items:center;gap:inherit;width:100%}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}nav a:hover{text-decoration:underline}
+nav button{margin-inline-start:auto}
+button,.btn{font-family:inherit;font-size:16px;font-weight:500;line-height:1.2;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+nav button{padding:8px 12px;flex:none}
+.btn.main{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.hello{position:relative;z-index:1;padding:clamp(20px,4vw,56px) max(5vw,16px) 0}
+.hello p{font-size:clamp(18px,1.7vw,21px);max-width:34em;margin-top:18px}
+.hello .in>*{max-width:640px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.scene{display:block;width:100%;height:clamp(290px,43vw,640px);margin-top:clamp(-250px,-15vw,0px)}
+.rot{animation:spin 9s linear infinite}.wheel{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+
+.grid{background:var(--deep);color:#eef7f5}
+.grid .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.grid p{color:#c3dcda;margin-top:16px}
+label{display:grid;grid-template-columns:1fr auto;margin-top:18px;font-weight:500}
+label i,.out i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-inline-end:9px}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--coral);cursor:pointer}
+output{font-variant-numeric:tabular-nums}
+#day{display:block;width:100%;height:320px}
+#day text{fill:#c3dcda;font-size:14px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.out b,.nums b{display:block;font:600 clamp(28px,3.4vw,42px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.out span{font-size:15px;line-height:1.35;color:#c3dcda}
+.grid .note{font-size:14px;margin-top:22px;max-width:none}
+
+.li{background:var(--coral);color:#0a2226}
+.li .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.li p{margin-top:16px}.when{font-size:16px;font-weight:500}
+.nums{display:flex;flex-wrap:wrap;gap:18px 36px;margin-top:28px}.nums b{font-size:clamp(38px,5vw,60px)}.nums>span>span{font-size:16px}
+#dots{display:block;width:100%}.li figcaption{font-size:15px;margin-top:12px}figure{margin:0}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:36px}
+.three svg{display:block;width:100%;aspect-ratio:4/3;background:var(--sand);border-radius:6px;touch-action:pan-y}
+.three svg{--near:light-dark(#23757a,#63aeac);--petrol:light-dark(#0b444b,#2f7f84);--mid:light-dark(#5fa39f,#3f8a8c)}
+.three text{font-size:14px;fill:var(--ink);font-weight:500}
+.three h3{margin:20px 0 4px}.three .when,.job .when{color:var(--soft)}.three p+p{margin-top:10px}
+
+.past{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,88px);border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}
+.job{padding:22px 0;border-bottom:1px solid var(--line)}.job:last-child{border:0}.job h3{font-size:22px}
+.job p:last-child{margin-top:8px}
+.big{font:600 clamp(52px,6vw,76px)/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--act);display:block;margin-bottom:10px}
+.know{background:var(--sand)}
+.know dl{margin:32px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
+.know dt{font:600 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}.know dd{margin:0}
+footer{background:var(--deep);color:#eef7f5}
+footer h2{max-width:18em}footer p{margin-top:14px;color:#c3dcda}
+.mail{display:inline-block;font:600 clamp(23px,4vw,42px)/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-top:26px;overflow-wrap:anywhere}
+
+@media(max-width:960px){.three{grid-template-columns:1fr;gap:36px}.three article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}.three h3{margin-top:0}}
+@media(max-width:820px){.grid .in,.li .in,.past{grid-template-columns:minmax(0,1fr)}.scene{margin-top:0}}
+@media(max-width:600px){body{font-size:16px}.three article,.know dl{grid-template-columns:minmax(0,1fr);gap:18px}#day{height:260px}nav{gap:12px}nav a{font-size:15px}.long{display:none}.out{gap:12px}.out span{font-size:14px}}
+@media(min-width:601px){.short{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot,.wheel{animation:none}}
+@media print{.grid,.scene,nav,#dots,.li figcaption,.three svg{display:none}.band{padding-block:20px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main"><div class="in">
+<a href="#projects"><span lang="en">Projects</span><span lang="de">Projekte</span></a>
+<a href="#experience"><span lang="en">Experience</span><span lang="de">Erfahrung</span></a>
+<a href="#skills"><span lang="en">Skills</span><span lang="de">Kenntnisse</span></a>
+<a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
+<button id="lang" type="button"><span lang="en" ><span class="long">Deutsch</span><span class="short">DE</span></span><span lang="de"><span class="long">English</span><span class="short">EN</span></span></button>
+</div></nav>
+<div class="hello"><div class="in">
+<h1>Faizan Ali</h1>
+<p><span lang="en">Mechanical engineer in Bochum, doing my master's in Sustainable Energy Systems at Ruhr University Bochum. I build simulation models, check them against reference data, and use them to improve energy systems and processes.</span><span lang="de">Maschinenbauingenieur in Bochum, im Master Nachhaltige Energiesysteme an der Ruhr-Universität Bochum. Ich baue Simulationsmodelle, prüfe sie an Referenzdaten und verbessere damit Energiesysteme und Prozesse.</span></p>
+<p><strong><span lang="en">Open to working student roles and internships in Germany.</span><span lang="de">Offen für Werkstudentenstellen und Praktika in Deutschland.</span></strong></p>
+<div class="go"><a class="btn main" href="#contact"><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span></a><a class="btn" href="https://www.linkedin.com/in/faizan-ali-f2001">LinkedIn</a></div>
+</div></div>
+<svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="var(--white)"/><stop offset="1" stop-color="var(--shade)"/></linearGradient>
+<linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8f9a"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient>
+<linearGradient id="mh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--near)"/></linearGradient>
+</defs>
+<circle cx="900" cy="300" r="118" fill="var(--sun)"/>
+<path d="M0 400C160 330 300 350 450 385S760 330 930 352s300-60 510 10V640H0Z" fill="var(--far)"/>
+<g id="farmills"></g>
+<path d="M0 470C200 395 380 420 560 452S900 425 1080 408s250 0 360 34V640H0Z" fill="url(#mh)"/>
+<g id="steam" fill="var(--white)"><path d="M640 300c-26-8-24-44 4-48-6-34 34-52 56-32 18-34 70-26 74 8 34-8 56 30 32 52 10 22-20 38-40 26-34 14-92 12-126-6Z"/></g>
+<path d="M628 500C660 430 662 370 646 304H760C744 370 746 430 778 500Z" fill="url(#tw)"/><path d="M646 304H760l-3 14H649Z" fill="var(--shade)"/>
+<path d="M786 500V420h96v80ZM800 420v-74h20v74ZM836 420v-74h20v74Z" fill="var(--white)"/><path d="M850 420h32v80h-32ZM812 346h8v74h-8ZM848 346h8v74h-8ZM800 358h20v9h-20ZM836 358h20v9h-20Z" fill="var(--shade)"/><path d="M800 358h20v9h-20ZM836 358h20v9h-20Z" fill="var(--coral)"/>
+<g id="bigmill"></g>
+<g id="lines" fill="none" stroke="var(--deep)" stroke-width="3"></g>
+<path d="M0 535C220 470 420 492 640 512s470 14 800-34V640H0Z" fill="var(--petrol)"/>
+<g id="pvs"></g>
+<g id="town"></g>
+<path d="M0 612c300-34 560-10 800-6s460-14 640-26v60H0Z" fill="var(--deep)"/>
+</svg>
+</header>
+
+<main>
+<section class="grid band" id="grid"><div class="in">
+<div>
+<h2><span lang="en">Run a small power system for a day</span><span lang="de">Ein kleines Stromsystem für einen Tag betreiben</span></h2>
+<p><span lang="en">In my Energy Systems Analysis course I model a two-node power system in Backbone (GAMS): I prepare the inputs in Excel, run the scenarios, then study dispatch, curtailment and security of supply. Try the basic idea here.</span><span lang="de">Im Kurs Energy Systems Analysis modelliere ich ein Stromsystem mit zwei Knoten in Backbone (GAMS): Ich bereite die Eingabedaten in Excel auf, rechne Szenarien und untersuche Kraftwerkseinsatz, Abregelung und Versorgungssicherheit. Hier können Sie das Prinzip ausprobieren.</span></p>
+<label for="w"><span><i style="background:#8fd6d0"></i>Wind</span><output id="wo"></output><input id="w" type="range" min="0" max="120" step="5" value="60"></label>
+<label for="s"><span><i style="background:#ffd35c"></i><span lang="en">Solar</span><span lang="de">Photovoltaik</span></span><output id="so"></output><input id="s" type="range" min="0" max="120" step="5" value="70"></label>
+<label for="b"><span><i style="background:#ff6a45"></i><span lang="en">Battery</span><span lang="de">Batterie</span></span><output id="bo"></output><input id="b" type="range" min="0" max="200" step="10" value="60"></label>
+</div>
+<div>
+<svg id="day" role="img" aria-label="Hourly power supply over 24 hours / Stündliche Stromversorgung über 24 Stunden"></svg>
+<div class="out" aria-live="polite">
+<div><b id="k1"></b><span><span lang="en">of demand met without the thermal plant</span><span lang="de">des Bedarfs ohne Wärmekraftwerk gedeckt</span></span></div>
+<div><b id="k2"></b><span><i style="background:#7c9799"></i><span lang="en">from the thermal plant</span><span lang="de">aus dem Wärmekraftwerk</span></span></div>
+<div><b id="k3"></b><span><i style="border:2px dashed #eef7f5"></i><span lang="en">curtailed, so not used</span><span lang="de">abgeregelt, also ungenutzt</span></span></div>
+</div>
+<p class="note"><span lang="en">Simplified demonstration with sample weather and demand, not results from the course. White line: demand. No storage losses.</span><span lang="de">Vereinfachte Demonstration mit Beispieldaten für Wetter und Last, keine Ergebnisse aus dem Kurs. Weiße Linie: Bedarf. Ohne Speicherverluste.</span></p>
+</div>
+</div></section>
+
+<section class="li band" id="projects"><div class="in">
+<div>
+<h2><span lang="en">Recovering lithium from old batteries with less acid</span><span lang="de">Lithium aus Altbatterien mit weniger Säure zurückgewinnen</span></h2>
+<p class="when"><span lang="en">Team project, Ruhr University Bochum, Apr – Jul 2026</span><span lang="de">Teamprojekt, Ruhr-Universität Bochum, Apr. – Jul. 2026</span></p>
+<p><span lang="en">Battery black mass is leached in acid to get the lithium out. We compared regression models on published leaching data, including Response Surface Methodology. A MATLAB grid search then scored every parameter combination on yield, acid use and energy demand to find the best operating point.</span><span lang="de">Aus der Schwarzmasse alter Batterien wird Lithium mit Säure herausgelöst. Wir haben Regressionsmodelle auf Basis veröffentlichter Laugungsdaten verglichen, darunter die Response Surface Methodology. Eine Rastersuche in MATLAB hat dann jede Parameterkombination nach Ausbeute, Säure- und Energiebedarf bewertet und den besten Betriebspunkt gefunden.</span></p>
+<div class="nums">
+<span><b><span lang="en">98.8%</span><span lang="de">98,8 %</span></b><span lang="en">lithium recovery (modelled)</span><span lang="de">Rückgewinnung (Modell)</span></span>
+<span><b><span lang="en">−13.9%</span><span lang="de">−13,9 %</span></b><span lang="en">acid</span><span lang="de">Säure</span></span>
+<span><b><span lang="en">−8.7%</span><span lang="de">−8,7 %</span></b><span lang="en">CO₂ footprint</span><span lang="de">CO₂-Fußabdruck</span></span>
+</div>
+</div>
+<figure><canvas id="dots" role="img" aria-label="13,671 dots with one marked"></canvas><figcaption><span lang="en">13,671 dots, one for each combination evaluated. The position of the marked one is illustrative.</span><span lang="de">13.671 Punkte, einer pro bewerteter Kombination. Die Lage des markierten Punkts ist nur illustrativ.</span></figcaption></figure>
+</div></section>
+
+<section class="band"><div class="in">
+<h2><span lang="en">Machines, motion and materials</span><span lang="de">Maschinen, Bewegung und Werkstoffe</span></h2>
+<div class="three">
+<article>
+<svg id="turb" viewBox="0 0 320 240" aria-hidden="true"></svg>
+<div><h3><span lang="en">Mini steam turbine</span><span lang="de">Mini-Dampfturbine</span></h3>
+<p class="when"><span lang="en">UET Taxila, Aug – Nov 2023</span><span lang="de">UET Taxila, Aug. – Nov. 2023</span></p>
+<p><span lang="en">Designed and built a working prototype of a small impulse turbine. I evaluated the steam cycle and analysed the flow in ANSYS CFX, which showed 30&nbsp;W of output.</span><span lang="de">Funktionsfähigen Prototyp einer kleinen Gleichdruckturbine ausgelegt und gebaut. Dampfkreislauf bewertet und die Strömung mit ANSYS CFX simuliert; die Simulation ergab 30&nbsp;W Leistung.</span></p></div>
+</article>
+<article>
+<svg id="arm" viewBox="0 0 320 240" aria-hidden="true">
+<path d="M196 72l22-16h84v100l-22 16Z" fill="var(--mid)"/><rect x="196" y="72" width="84" height="100" fill="var(--white)"/>
+<path id="paint" d="M204 80H272V97H204V114H272V131H204V148H272V164H204" fill="none" stroke="var(--coral)" stroke-width="17" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+<path d="M0 218H320V240H0Z" fill="var(--near)"/><path d="M34 218l10-26h32l10 26Z" fill="var(--petrol)"/>
+<path id="links" fill="none" stroke="var(--near)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="j0" r="10" fill="var(--coral)"/><circle id="j1" r="9" fill="var(--coral)"/><circle id="j2" r="6" fill="var(--ink)"/>
+<text id="ang" x="14" y="26"></text>
+</svg>
+<div><h3><span lang="en">Box painting robot</span><span lang="de">Lackierroboter</span></h3>
+<p class="when"><span lang="en">UET Taxila, Apr – May 2024</span><span lang="de">UET Taxila, Apr. – Mai 2024</span></p>
+<p><span lang="en">Programmed forward and inverse kinematics in MATLAB and simulated the speed-controlled motion in Simulink. The arm above solves its joint angles live in your browser: point at it and it follows.</span><span lang="de">Vorwärts- und Rückwärtskinematik in MATLAB programmiert und die drehzahlgeregelte Bewegung in Simulink simuliert. Der gezeigte Arm berechnet seine Gelenkwinkel live im Browser und folgt Ihrem Zeiger.</span></p></div>
+</article>
+<article>
+<svg viewBox="0 0 320 240" aria-hidden="true">
+<circle cx="160" cy="124" r="96" fill="var(--near)"/><circle cx="160" cy="124" r="86" fill="var(--far)"/>
+<path id="bore" fill="var(--coral)"/><g id="push" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+<text x="12" y="24"><tspan lang="en">Pressure on the inner surface</tspan><tspan lang="de">Druck auf die Innenfläche</tspan></text>
+</svg>
+<div><h3><span lang="en">Bachelor's thesis: strain under pressure</span><span lang="de">Bachelorarbeit: Dehnung unter Druck</span></h3>
+<p class="when"><span lang="en">UET Taxila, completed Jun 2024</span><span lang="de">UET Taxila, abgeschlossen Jun. 2024</span></p>
+<p><span lang="en">Developed a power-law model for the maximum strain in a solid propellant grain and validated it with finite element analysis in ANSYS.</span><span lang="de">Potenzansatz für die maximale Dehnung eines Festtreibstoffs entwickelt und mit der Finite-Elemente-Methode in ANSYS validiert.</span></p></div>
+</article>
+</div></div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="in past">
+<div>
+<h2><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></h2>
+<div class="job"><h3><span lang="en">Research Assistant</span><span lang="de">Wissenschaftlicher Mitarbeiter</span></h3>
+<p class="when"><span lang="en">UET Taxila, Pakistan, Oct 2023 – Jun 2024</span><span lang="de">UET Taxila, Pakistan, Okt. 2023 – Jun. 2024</span></p>
+<p><span lang="en">Built finite element models in ANSYS independently and validated them against reference data with a deviation <strong>under 5%</strong>. Presented the results at the international conference <strong>ICAME-24</strong>.</span><span lang="de">Finite-Elemente-Modelle in ANSYS selbstständig aufgebaut und an Referenzdaten validiert, Abweichung <strong>unter 5 %</strong>. Ergebnisse auf der internationalen Fachkonferenz <strong>ICAME-24</strong> präsentiert.</span></p></div>
+<div class="job"><h3><span lang="en">Automotive Design Intern</span><span lang="de">Praktikant Automobilkonstruktion</span></h3>
+<p class="when"><span lang="en">Disenosys (remote), Oct – Nov 2023</span><span lang="de">Disenosys (remote), Okt. – Nov. 2023</span></p>
+<p><span lang="en">Created 3D CAD models and technical drawings of automotive components and developed design change proposals.</span><span lang="de">3D-CAD-Modelle und technische Zeichnungen von Fahrzeugbauteilen erstellt und Konstruktionsänderungen erarbeitet.</span></p></div>
+<div class="job"><h3><span lang="en">Mechanical Engineering Intern</span><span lang="de">Praktikant Maschinenbau</span></h3>
+<p class="when"><span lang="en">Pakistan Petroleum Limited, Adhi Oil & Gas Field, Jul – Aug 2023</span><span lang="de">Pakistan Petroleum Limited, Adhi Oil & Gas Field, Jul. – Aug. 2023</span></p>
+<p><span lang="en">Supported inspection, maintenance and troubleshooting of pumps and compressors in live plant operation, to strict safety rules.</span><span lang="de">Unterstützung bei Inspektion, Wartung und Fehlerbehebung von Pumpen und Kompressoren im laufenden Betrieb, nach strengen Sicherheitsvorgaben.</span></p></div>
+<div class="job"><h3><span lang="en">Service staff (part-time job)</span><span lang="de">Servicemitarbeiter (Nebenjob)</span></h3>
+<p class="when"><span lang="en">NH Hotel Essen, Oct 2025 – present</span><span lang="de">NH Hotel Essen, Okt. 2025 – heute</span></p>
+<p><span lang="en">Working in a German-speaking team alongside my studies.</span><span lang="de">Arbeit in einem deutschsprachigen Team neben dem Studium.</span></p></div>
+</div>
+<div>
+<h2><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
+<div class="job"><span class="big"><span lang="en">1.7</span><span lang="de">1,7</span></span><h3><span lang="en">M.Sc. Mechanical Engineering</span><span lang="de">M.Sc. Maschinenbau</span></h3>
+<p class="when"><span lang="en">Ruhr University Bochum, Oct 2025 – Mar 2028 (expected)</span><span lang="de">Ruhr-Universität Bochum, Okt. 2025 – vsl. Mär. 2028</span></p>
+<p><span lang="en">Current grade. Focus on Sustainable Energy Systems and Circular Process Engineering, with lab work in energy engineering.</span><span lang="de">Aktuelle Note. Schwerpunkt Nachhaltige Energiesysteme und Kreislaufprozessierung, mit Fachlabor Energietechnik.</span></p></div>
+<div class="job"><span class="big"><span lang="en">4th of 170</span><span lang="de">Platz 4 von 170</span></span><h3><span lang="en">B.Sc. Mechanical Engineering, with Honours</span><span lang="de">B.Sc. Maschinenbau, mit Auszeichnung</span></h3>
+<p class="when"><span lang="en">UET Taxila, Pakistan, Oct 2020 – Jul 2024</span><span lang="de">UET Taxila, Pakistan, Okt. 2020 – Jul. 2024</span></p>
+<p><span lang="en">Final grade 3.70 out of 4.00, equivalent to 1.45 in the German system.</span><span lang="de">Endnote 3,70 von 4,00, umgerechnet 1,45.</span></p></div>
+<div class="job"><h3><span lang="en">ASHRAE, UET Taxila Chapter</span><span lang="de">ASHRAE, Chapter UET Taxila</span></h3>
+<p class="when"><span lang="en">Assistant Joint Secretary, Sep 2023 – May 2024</span><span lang="de">Assistant Joint Secretary, Sep. 2023 – Mai 2024</span></p>
+<p><span lang="en">Organised and promoted activities of the heating, refrigeration and air-conditioning society.</span><span lang="de">Aktivitäten des Fachverbands für Heizungs-, Kälte- und Klimatechnik organisiert und beworben.</span></p></div>
+</div>
+</div></section>
+
+<section class="know band" id="skills"><div class="in">
+<h2><span lang="en">Skills</span><span lang="de">Kenntnisse</span></h2>
+<dl>
+<div><dt><span lang="en">Simulation</span><span lang="de">Simulation</span></dt><dd>ANSYS (Static Structural, CFX), ABAQUS, MATLAB & Simulink</dd></div>
+<div><dt><span lang="en">Energy system modelling</span><span lang="de">Energiesystemmodellierung</span></dt><dd>Backbone, GAMS, Excel</dd></div>
+<div><dt><span lang="en">Design</span><span lang="de">Konstruktion</span></dt><dd><span lang="en">SolidWorks, AutoCAD, technical drawings, prototype building</span><span lang="de">SolidWorks, AutoCAD, technische Zeichnungen, Prototypenbau</span></dd></div>
+<div><dt><span lang="en">Data and programming</span><span lang="de">Daten und Programmierung</span></dt><dd><span lang="en">MATLAB, Excel, design of experiments (RSM), C++, Python (basic: pandas, matplotlib)</span><span lang="de">MATLAB, Excel, statistische Versuchsplanung (RSM), C++, Python (Grundkenntnisse: pandas, matplotlib)</span></dd></div>
+<div><dt><span lang="en">Certificates</span><span lang="de">Zertifikate</span></dt><dd><span lang="en">ISTEC Vibration Analysis Category 1+, Six Sigma Yellow Belt</span><span lang="de">ISTEC Schwingungsanalyse Kategorie 1+, Six Sigma Yellow Belt</span></dd></div>
+<div><dt><span lang="en">Languages</span><span lang="de">Sprachen</span></dt><dd><span lang="en">English C1 (IELTS 7.0), German B1 (in progress), Urdu (native)</span><span lang="de">Englisch C1 (IELTS 7.0), Deutsch B1 (laufend), Urdu (Muttersprache)</span></dd></div>
+</dl></div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+<h2><span lang="en">Have a role in energy, simulation or process engineering?</span><span lang="de">Sie haben eine Stelle in Energie, Simulation oder Verfahrenstechnik?</span></h2>
+<p><span lang="en">I live in Bochum and am happy to hear from you in English or German.</span><span lang="de">Ich wohne in Bochum und freue mich über Ihre Nachricht auf Deutsch oder Englisch.</span></p>
+<a class="mail" href="mailto:chfaizanali2001@gmail.com">chfaizanali2001@gmail.com</a>
+<div class="go"><button id="copy" type="button" aria-live="polite"><span lang="en">Copy email address</span><span lang="de">E-Mail-Adresse kopieren</span></button><a class="btn" href="https://www.linkedin.com/in/faizan-ali-f2001">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+
+/* hero scene */
+const mill=(x,y,s,h,sp)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0H5L11 ${h}H-11Z" fill="url(#tw)"/><g class="rot" style="animation-duration:${sp}s">${seq(3,i=>`<g transform="rotate(${i*120+18})"><path d="M-6 0C-15-34-7-118 0-168 5-118 8-34 6 0Z" fill="var(--white)"/><path d="M0 0C2-50 2-118 0-168 5-118 8-34 6 0Z" fill="var(--shade)"/></g>`)}</g><circle r="10" fill="var(--shade)"/></g>`;
+$('farmills').innerHTML=mill(330,270,.42,330,7)+mill(450,240,.5,330,8)+mill(560,290,.36,330,6.5);
+$('bigmill').innerHTML=mill(1240,215,.86,330,10)+mill(1080,165,1.12,330,12);
+const py=[[930,392,150],[600,430,110],[300,425,110],[1290,400,150]].sort((a,b)=>a[0]-b[0]);
+$('lines').innerHTML=py.map(([x,y,h])=>`<path d="M${x-h*.14} ${y+h}L${x-4} ${y}h8L${x+h*.14} ${y+h}M${x-h*.25} ${y+h*.2}H${x+h*.25}M${x-h*.2} ${y+h*.38}H${x+h*.2}M${x-h*.1} ${y+h*.7}L${x+h*.06} ${y+h*.38}M${x+h*.1} ${y+h*.7}L${x-h*.06} ${y+h*.38}"/>`).join('')
++py.slice(1).map((p,i)=>{const q=py[i];return[-1,1].map(k=>`<path stroke-width="1.6" d="M${q[0]+k*q[2]*.25} ${q[1]+q[2]*.2}Q${(q[0]+p[0])/2} ${Math.max(q[1],p[1])+58} ${p[0]+k*p[2]*.25} ${p[1]+p[2]*.2}"/>`).join('')}).join('');
+$('pvs').innerHTML=seq(8,i=>{const r=i>>2,x=250+(i%4)*132-r*46,y=522+r*46;return`<g transform="translate(${x} ${y})"><path d="M14 34v18M88 34v18" stroke="var(--deep)" stroke-width="5"/><path d="M22-6H124L102 38H0Z" fill="url(#pv)"/><path d="M56-6L34 38M90-6L68 38M11 16H113" stroke="#a9dbe0" stroke-width="1.5" opacity=".7"/><path d="M22-6H124" stroke="#eaf7f7" stroke-width="3"/></g>`});
+$('town').innerHTML=[[880,54,50],[944,64,74],[1018,50,46],[1078,72,60],[1160,54,78],[1224,62,48]].map(([x,w,h])=>{const y=592;return`<path d="M${x} ${y}V${y-h}L${x+w/2} ${y-h-26}L${x+w} ${y-h}V${y}Z" fill="var(--white)"/><path d="M${x+w/2} ${y-h-26}L${x+w} ${y-h}V${y}H${x+w/2}Z" fill="var(--shade)"/><path d="M${x-5} ${y-h+3}L${x+w/2} ${y-h-30}L${x+w+5} ${y-h+3}" fill="none" stroke="var(--coral)" stroke-width="8" stroke-linejoin="round"/>${seq(2,k=>`<rect x="${x+w*.2+k*w*.38}" y="${y-h+14}" width="${w*.2}" height="15" fill="#ffd35c"/>`)}`}).join('');
+
+/* power system */
+const load=[38,36,35,35,37,42,50,58,62,62,61,62,63,61,59,58,61,67,72,70,64,56,48,42];
+const gust=[.62,.66,.7,.68,.6,.52,.45,.38,.32,.28,.25,.27,.3,.34,.38,.42,.46,.5,.55,.62,.7,.74,.72,.66];
+const sun=load.map((_,h)=>Math.max(0,Math.sin((h-5.5)/13*Math.PI))**1.3*.85||0);
+const fmt=(n,d=0)=>n.toLocaleString(root.lang==='de'?'de-DE':'en-GB',{maximumFractionDigits:d});
+const day=()=>{
+ const W=+$('w').value,S=+$('s').value,B=+$('b').value;let soc=0;
+ $('wo').textContent=W+' MW';$('so').textContent=S+' MW';$('bo').textContent=B+' MWh';
+ const rows=load.map((d,h)=>{const w=W*gust[h],s=S*(sun[h]||0),r=w+s,use=Math.min(d,r),k=r?use/r:0;
+  const chg=Math.min(r-use,B-soc);soc+=chg;const dis=Math.min(d-use,soc);soc-=dis;
+  return{d,w:w*k,s:s*k,dis,th:d-use-dis,chg,cut:r-use-chg}});
+ const sum=k=>rows.reduce((a,r)=>a+r[k],0),pc=fmt(100*(1-sum('th')/sum('d')));
+ $('k1').textContent=pc+(root.lang==='de'?'\u00a0%':'%');$('k2').textContent=fmt(sum('th'))+'\u00a0MWh';$('k3').textContent=fmt(sum('cut'))+'\u00a0MWh';
+ const el=$('day'),cw=el.clientWidth,ch=el.clientHeight,L=34,T=24,H=ch-T-26,bw=(cw-L)/24,max=Math.max(100,...rows.map(r=>r.d+r.chg+r.cut)),y=v=>T+H-v/max*H;
+ let o=[0,50,100,150].filter(v=>v<=max).map(v=>`<path d="M${L} ${y(v)}H${cw}" stroke="#2a5b61"/><text x="${L-7}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+`<text x="0" y="13">MW</text>`;
+ rows.forEach((r,h)=>{let b=0;const x=L+h*bw+1;
+  for(const[k,c]of[['th','#7c9799'],['w','#8fd6d0'],['s','#ffd35c'],['dis','#ff6a45'],['chg','#ff6a4566'],['cut','']]){const v=r[k];if(v<.05)continue;
+   o+=`<rect x="${x}" y="${y(b+v)}" width="${Math.max(1,bw-2)}" height="${y(b)-y(b+v)}" ${c?`fill="${c}"`:'fill="none" stroke="#eef7f5" stroke-dasharray="3 3"'}/>`;b+=v}});
+ o+=`<path d="M${rows.map((r,h)=>`${L+h*bw} ${y(r.d)}H${L+(h+1)*bw}`).join('L')}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+ o+=[0,6,12,18].map(h=>`<text x="${L+h*bw}" y="${ch-5}">${h}:00</text>`).join('');
+ el.innerHTML=o};
+for(const i of['w','s','b'])$(i).addEventListener('input',day);
+const roDay=new ResizeObserver(day);roDay.observe($('day'));
+
+/* 13,671 combinations */
+const dots=()=>{const c=$('dots'),W=c.clientWidth,N=13671,H0=W*.66,cols=Math.ceil(Math.sqrt(N*W/H0)),p=W/cols,H=Math.ceil(N/cols)*p,q=Math.min(devicePixelRatio||1,2);
+ if(!W||c.dataset.w==W)return;c.dataset.w=W;c.width=W*q;c.height=H*q;c.style.height=H+'px';
+ const g=c.getContext('2d');g.scale(q,q);const mx=(Math.floor(cols*.66)+.5)*p,my=(Math.floor(H/p*.36)+.5)*p;g.fillStyle='#0a2226';
+ for(let i=0;i<N;i++){const x=(i%cols+.5)*p,y=(Math.floor(i/cols)+.5)*p,d=Math.hypot(x-mx,(y-my)*1.25)/W;g.beginPath();g.arc(x,y,p*(.13+.33*Math.exp(-d*d*9)),0,7);g.fill()}
+ g.fillStyle='#ff6a45';g.beginPath();g.arc(mx,my,20,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(mx,my,8,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(mx,my,17,0,7);g.stroke()};
+const roDots=new ResizeObserver(dots);roDots.observe($('dots').parentNode);
+
+/* turbine wheel */
+$('turb').innerHTML=`<path d="M0 58H84L112 70V88L84 100H0Z" fill="var(--near)"/><path d="M0 58H84L112 70H0Z" fill="var(--mid)"/><path d="M112 72L176 64V92L112 86Z" fill="var(--white)" opacity=".85"/>
+<g transform="translate(206 132)"><g class="wheel">${seq(22,i=>`<path transform="rotate(${i*360/22})" d="M-7-62C-15-74-13-86-3-92 1-84 3-74 7-62Z" fill="var(--petrol)" stroke="var(--far)" stroke-width="1.5"/>`)}<circle r="64" fill="var(--near)"/><circle r="52" fill="var(--mid)"/>${seq(6,i=>`<circle transform="rotate(${i*60})" cy="-34" r="9" fill="var(--sand)"/>`)}</g><circle r="17" fill="var(--coral)"/><circle r="7" fill="var(--petrol)"/></g>`;
+
+/* propellant grain section */
+const pt=(a,r)=>`${(160+Math.cos(a)*r).toFixed(1)} ${(124+Math.sin(a)*r).toFixed(1)}`;
+$('bore').setAttribute('d','M'+Array.from({length:10},(_,i)=>pt(i*Math.PI/5-Math.PI/2,i%2?20:42)).join('L')+'Z');
+$('push').innerHTML=seq(10,i=>{const a=i*Math.PI/5-Math.PI/2,s=i%2?28:49;return`<path d="M${pt(a,s)}L${pt(a,s+22)}M${pt(a-.12,s+15)}L${pt(a,s+22)}L${pt(a+.12,s+15)}"/>`});
+
+/* two-link inverse kinematics */
+const path=$('paint'),len=path.getTotalLength(),X=60,Y=190,A=132;let tick=0,aim=null,seen=false,last=0,cur=[204,80];
+const pose=([x,y])=>{let dx=x-X,dy=y-Y,d=Math.hypot(dx,dy)||1;const m=Math.min(Math.max(d,30),2*A-2);dx*=m/d;dy*=m/d;d=m;
+ const a=Math.atan2(dy,dx),b=Math.acos(d/(2*A)),ex=X+A*Math.cos(a-b),ey=Y+A*Math.sin(a-b),tx=X+dx,ty=Y+dy;
+ $('links').setAttribute('d',`M${X} ${Y}L${ex} ${ey}L${tx} ${ty}`);
+ [[X,Y],[ex,ey],[tx,ty]].forEach((p,i)=>{$('j'+i).setAttribute('cx',p[0]);$('j'+i).setAttribute('cy',p[1])});
+ $('ang').textContent=`θ₁ ${Math.round((b-a)*57.3)}°   θ₂ ${Math.round(-2*b*57.3)}°`};
+const show=f=>{path.setAttribute('stroke-dashoffset',1-f);const p=path.getPointAtLength(f*len);return[p.x,p.y]};
+const step=t=>{if(!seen)return;const dt=Math.min(50,t-last);last=t;let goal=aim;
+ if(!aim){tick=(tick+dt/11000)%1.12;goal=show(Math.min(1,tick))}
+ cur=cur.map((v,i)=>v+(goal[i]-v)*Math.min(1,dt/70));pose(cur);requestAnimationFrame(step)};
+pose(show(.6));
+$('arm').addEventListener('pointermove',e=>{const r=$('arm').getBoundingClientRect();aim=[(e.clientX-r.left)/r.width*320,Math.min(212,(e.clientY-r.top)/r.height*240)];if(still)pose(aim)});
+$('arm').addEventListener('pointerleave',()=>aim=null);
+if(!still){const ioArm=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(t=>{last=t;step(t)})});ioArm.observe($('arm'))}
+
+/* language */
+const speak=l=>{root.lang=l;day()};let l0;try{l0=localStorage.getItem('lang')}catch{}
+speak(l0==='de'||l0==='en'?l0:/^de/i.test(navigator.language)?'de':'en');
+$('lang').addEventListener('click',()=>{speak(root.lang==='de'?'en':'de');try{localStorage.setItem('lang',root.lang)}catch{}});
+const label=$('copy').innerHTML;
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText('chfaizanali2001@gmail.com')}catch{ok=false}
+ $('copy').textContent=root.lang==='de'?(ok?'Kopiert':'Bitte Adresse oben markieren'):(ok?'Copied':'Please select the address above');setTimeout(()=>$('copy').innerHTML=label,2000)});
+}
+</script>
+</body>
+</html>
